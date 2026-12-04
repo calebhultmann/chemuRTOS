@@ -1,9 +1,33 @@
 #include "kernel_port.h"
+#include "kprintf.h"
+
+#include <stdint.h>
 
 #include "handlers.h"
 
-void hard_fault_handler(void) {
+void hard_fault_report(const uint32_t *frame, uint32_t exc_return) {
+    // TODO: Make custom/nice formatting
+    //          depends on the print formatting of each item in the frame
+    kprintf("\n*** HARD FAULT OCCURRED ***\n");
+    kprintf("PC  %x   LR  %x   xPSR  %x\n", frame[6], frame[5], frame[7]);
+    kprintf("R0  %x   R1  %x   R2  %x   R3  %x   R12  %x\n",
+                frame[0], frame[1], frame[2], frame[3], frame[4]);
+    kprintf("CFSR  %x   HFSR  %x   EXC_RETURN  %x", SCB_CFSR, SCB_HFSR, exc_return);
+    if (SCB_CFSR & (1u << 7)) kprintf("MMFAR  %x", SCB_MMFAR);
+    if (SCB_CFSR & (1u << 15)) kprintf("BFAR  %x", SCB_BFAR);    
+    
     while(1);
+}
+
+__attribute__((naked)) void hard_fault_handler(void) {
+    __asm volatile(
+        "tst lr, #4          \n" // EXC_RETURN bit 2: 0 = MSP, 1 = PSP
+        "ite eq              \n"
+        "mrseq r0, msp       \n" // Set stack frame to MSP
+        "mrsne r0, psp       \n" // Set stack frame to PSP
+        "mov r1, lr          \n"
+        "b hard_fault_report \n"
+    );
 }
 
 void systick_handler(void) {
