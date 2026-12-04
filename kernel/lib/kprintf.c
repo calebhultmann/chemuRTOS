@@ -2,6 +2,7 @@
 
 #include <stdarg.h>
 #include <stdint.h>
+#include <stdbool.h>
 
 #include "kprintf.h"
 
@@ -16,22 +17,60 @@ void kputs(const char *s) {
     }
 }
 
-// void kprint_int(int32_t num, int base) {
-//     if (num == 0) {
-//         kputc('0');
-//         return;
-//     }
+static void kprint_uint(uint32_t num) {
+    char buf[32];
+    int i = 0;
 
-//     if (num < 0 && base == 10) {
-//         kputc('-');
-//         num = -num;
-//     }
-//     while (uval > 0) {
-//         buf[i++] = digits[uval % base];
-//         uval /= base;
-//     }
-// }
+    const char *digits = "0123456789";
+    if (num == 0) {
+        kputc('0');
+        return;
+    }
 
+    while (num > 0) {
+        buf[i++] = digits[num % 10];
+        num /= 10;
+    }
+
+    while (i >= 0) {
+        kputc(buf[--i]);
+    }
+}
+
+static void kprint_int(int32_t num) {
+    if (num == 0) {
+        kputc('0');
+        return;
+    }
+    
+    uint32_t unum = num;
+    if (num < 0) {
+        kputc('-');
+        unum = 0u - unum;
+    }
+
+    kprint_uint(unum);
+}
+
+static void kprint_hex(uint32_t num, bool upper) {
+    char buf[32];
+    int i = 0;
+    const char *digits = upper ? "0123456789ABCDEF" : "0123456789abcdef";
+
+    if (num == 0) {
+        kputc('0');
+        return;
+    }
+
+    while (num > 0) {
+        buf[i++] = digits[num % 16];
+        num /= 16;
+    }
+
+    while (i >= 0) {
+        kputc(buf[--i]);
+    }
+}
 
 void kprintf(const char *fmt, ...) {
     va_list args;
@@ -48,28 +87,30 @@ void kprintf(const char *fmt, ...) {
         /*  %f / %lf — floating-point / double
             %p — pointer address */
         switch (*p) {
+            case '%':
+                kputc('%');
+                break;
             case 's':
                 kputs(va_arg(args, char*));
                 break;
             case 'u':
-                // %u - unsigned decimal integer
-                // kprint_uint(va_arg(args, uint32_t))
+                kprint_uint((uint32_t)va_arg(args, unsigned int));
                 break;
             case 'd':
             case 'i':
-                // kprint_int(va_arg(args, int32_t), 10)
+                kprint_int((int32_t)va_arg(args, int));
                 break;
             case 'x':
-                // %x - hexadecimal integer (lowercase)
-                // kprint_int(va_arg(args, uint32_t), 16);
+                kprint_hex((uint32_t)va_arg(args, unsigned int), false);
                 break;
             case 'X':
-                // %X - hexadecimal integer (uppercase)
-                // kprint_int(va_arg(args, uint32_t), 16);
+                kprint_hex((uint32_t)va_arg(args, unsigned int), true);
                 break;
             case 'c':
                 kputc((char)va_arg(args, int));
                 break;
+            default:
+                kputc('%');
         }
     }
 }
