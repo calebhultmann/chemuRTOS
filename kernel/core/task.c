@@ -12,11 +12,13 @@ static TCB_t tcbPool[MAX_TASKS];
 
 // should take a function pointer arg? for the actual task to do
 TaskID create_task(void (*entry)(void *), void *args, const char *name) {
+    (void) args;
     TaskID id = -1;
 
     for (int i = 0; i < MAX_TASKS; i++) {
         if (tcbPool[i].state == TASK_UNUSED) {
             id = i;
+            break;
         }
     }
 
@@ -24,21 +26,29 @@ TaskID create_task(void (*entry)(void *), void *args, const char *name) {
         return id;
     }
     
-    TCB task;
-    task.name = name;
+    TCB_t *task = &tcbPool[id];
+    task->name = name;
 
+    uint32_t *sp = &taskStacks[id][STACK_SIZE_WORDS];
+    *--sp = 0x01000000; // xPSR
+    *--sp = entry;      // PC
+    *--sp = 0;          // LR = task_exit (if used)
+    *--sp = 0x12121212  // r12
+    *--sp = 0x03030303  // r3
+    *--sp = 0x02020202  // r2
+    *--sp = 0x01010101  // r1
+    *--sp = 0x00000000  // r0
+    *--sp = 0x11111111  // r11
+    *--sp = 0x10101010  // r10
+    *--sp = 0x09090909  // r9
+    *--sp = 0x08080808  // r8
+    *--sp = 0x07070707  // r7
+    *--sp = 0x06060606  // r6
+    *--sp = 0x05050505  // r5
+    *--sp = 0x04040404  // r4
+
+    task->stackPointer = sp;
+    task->state = TASK_READY;
     
-    (void) entry;
-    (void) args;
-    (void) taskStacks;
-
-    // Set up TCB struct w/ stack
-    // Set up exception frame in stack
-    // Add to task list
-
-    // set task state to ready
-    task.state = TASK_READY;
-    
-    // return task id? (Is this needed?)
     return id;
 }
