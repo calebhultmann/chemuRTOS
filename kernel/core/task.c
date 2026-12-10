@@ -8,7 +8,7 @@
 #include "config.h"
 #include "task.h"
 
-static uint32_t taskStacks[MAX_TASKS][STACK_SIZE_WORDS];
+static uint32_t taskStacks[MAX_TASKS][STACK_SIZE_WORDS] __attribute__((aligned(8)));
 
 static TCB_t tcbPool[MAX_TASKS];
 
