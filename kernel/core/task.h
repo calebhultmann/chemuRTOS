@@ -3,6 +3,8 @@
 
 #include <stdint.h>
 
+#include "config.h"
+
 typedef enum {
     TASK_UNUSED,
     TASK_READY,
@@ -16,5 +18,9 @@ typedef struct TCB {
     volatile TaskState state;
     const char* name;
 } TCB_t;
+
+extern TCB_t *volatile current_task;
+
+extern TCB_t tcbPool[MAX_TASKS];
 
 #endif

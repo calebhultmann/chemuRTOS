@@ -10,7 +10,7 @@
 
 static uint32_t taskStacks[MAX_TASKS][STACK_SIZE_WORDS] __attribute__((aligned(8)));
 
-static TCB_t tcbPool[MAX_TASKS];
+TCB_t tcbPool[MAX_TASKS];
 
 static void task_exit(void) {
     kprintf("task returned from entry function\n");
