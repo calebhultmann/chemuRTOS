@@ -25,6 +25,11 @@ uint32_t *arch_task_stack_init(uint32_t *stack_top, void (*entry)(void *), void 
 }
 
 __attribute__((noreturn)) void arch_start_first_task(volatile uint32_t *sp) {
-    __asm volatile ("svc 0");
+    __asm volatile (
+        "mov r0, %0 \n"
+        "svc 0      \n"
+        :: "r" (sp) : "r0", "memory"
+    );
+    
     while(1);
 }
