@@ -3,7 +3,9 @@
 
 #include <stdint.h>
 
+typedef int32_t TaskID;
+
 void scheduler_start(void);
-uint32_t create_task(void (*entry)(void *), void *args, const char *name);
+TaskID create_task(void (*entry)(void *), void *args, const char *name);
 
 #endif

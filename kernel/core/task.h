@@ -17,6 +17,4 @@ typedef struct TCB {
     const char* name;
 } TCB_t;
 
-typedef int32_t TaskID;
-
 #endif
