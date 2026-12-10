@@ -1,5 +1,6 @@
 #include "kernel.h"
 #include "kprintf.h"
+#include "arch_api.h"
 
 #include <stdint.h>
 #include <stdbool.h>
