@@ -23,3 +23,8 @@ uint32_t *arch_task_stack_init(uint32_t *stack_top, void (*entry)(void *), void 
     *--sp = 0x04040404;             // r4
     return sp;
 }
+
+__attribute__((noreturn)) void arch_start_first_task(volatile uint32_t *sp) {
+    __asm volatile ("svc 0");
+    while(1);
+}

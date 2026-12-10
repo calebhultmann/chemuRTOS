@@ -9,4 +9,7 @@ void arch_systick_start(void);
 uint32_t *arch_task_stack_init(uint32_t *stack_top,
                                void (*entry)(void *), void *arg,
                                void (*exit_fn)(void));
+
+void arch_start_first_task(volatile uint32_t *sp);
+
 #endif
