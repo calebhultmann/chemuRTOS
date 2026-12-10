@@ -6,4 +6,7 @@
 void arch_systick_init(uint32_t cpu_hz, uint32_t tick_hz);
 void arch_systick_start(void);
 
+uint32_t *arch_task_stack_init(uint32_t *stack_top,
+                               void (*entry)(void *), void *arg,
+                               void (*exit_fn)(void));
 #endif
