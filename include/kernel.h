@@ -6,6 +6,6 @@
 typedef int32_t TaskID;
 
 void scheduler_start(void);
-TaskID create_task(void (*entry)(void *), void *args, const char *name);
+TaskID create_task(void (*entry)(void *), void *arg, const char *name);
 
 #endif
