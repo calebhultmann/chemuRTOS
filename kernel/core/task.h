@@ -8,7 +8,6 @@
 typedef enum {
     TASK_UNUSED,
     TASK_READY,
-    TASK_RUNNING,
     TASK_BLOCKED,
     TASK_SUSPENDED
 } TaskState;

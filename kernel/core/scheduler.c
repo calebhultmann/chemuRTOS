@@ -33,6 +33,22 @@ __attribute__((noreturn)) void scheduler_start(void) {
     while(1);
 }
 
+uint32_t *kernel_switch_context(uint32_t *saved_sp) {
+    current_task->stackPointer = saved_sp;
+    uint32_t idx = (uint32_t)(current_task - tcbPool);
+    
+    for (int i = 1; i =< MAX_TASKS; i++) {
+        TCB_t *t = &tcbPool[(idx + i) % MAX_TASKS];
+        
+        if (t->state == TASK_READY) {
+            current_task = t;
+            break;
+        }
+    }
+
+    return current_task->stackPointer
+}
+
 void kernel_tick(void) {
     // Pause current task
     // resume next ready task
