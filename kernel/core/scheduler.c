@@ -6,10 +6,10 @@
 #include "config.h"
 #include "task.h"
 
-TCB_t *volatile current_task;
+TCB_t *volatile current_task = 0;
 
 __attribute__((noreturn)) void scheduler_start(void) {
-    // set exception priorities
+    arch_set_exception_priorities();
     arch_systick_init(board_cpu_hz(), SYSTICK_HZ);
 
     // Pick first task
@@ -21,6 +21,11 @@ __attribute__((noreturn)) void scheduler_start(void) {
     }
 
     // What to do if no ready tasks?
+    if (current_task == 0) {
+        kprintf("scheduler_start: no tasks ready\n");
+        while(1);
+    }
+    
 
     arch_systick_start();
 
