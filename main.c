@@ -1,9 +1,14 @@
 #include "kernel.h"
+#include "kprintf.h"
+
+static void task_a(void *arg) {
+    kprintf("task_a running, arg=%x\n", (unsigned int)arg);
+    while(1);
+}
 
 int main(void) {
-    // create_task(1);
-    // create_task(2);
-    // create_task(3);
+    kprintf("main: creating task\n");
+    create_task(task_a, (void *)0xAAAAAAAA, "A");
+    kprintf("main: starting scheduler\n");
     scheduler_start();
-    return 0;
 }
