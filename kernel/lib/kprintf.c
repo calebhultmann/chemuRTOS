@@ -32,7 +32,7 @@ static void kprint_uint(uint32_t num) {
         num /= 10;
     }
 
-    while (i >= 0) {
+    while (i > 0) {
         kputc(buf[--i]);
     }
 }
@@ -67,7 +67,7 @@ static void kprint_hex(uint32_t num, bool upper) {
         num /= 16;
     }
 
-    while (i >= 0) {
+    while (i > 0) {
         kputc(buf[--i]);
     }
 }
@@ -83,7 +83,8 @@ void kprintf(const char *fmt, ...) {
         }
 
         p++;
-        
+        if (*p == '\0') break;
+
         /*  %f / %lf — floating-point / double
             %p — pointer address */
         switch (*p) {
@@ -113,4 +114,6 @@ void kprintf(const char *fmt, ...) {
                 kputc('%');
         }
     }
+
+    va_end(args);
 }
