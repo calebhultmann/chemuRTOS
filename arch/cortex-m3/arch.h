@@ -21,4 +21,9 @@ typedef struct {
 #define SYSTICK_BASE 0xE000E010
 #define SysTick ((SysTick_Registers*)SYSTICK_BASE)
 
+// SHPR3 - Systen Handler Priority Register 3
+//          [31:24] | [23:16] | [15:8] | [7:0]
+//          SysTick   PendSV   Reserved  Debug Monitor
+#define SCB_SHPR3 (*(volatile uint32_t *)0xE000ED20u)
+
 #endif

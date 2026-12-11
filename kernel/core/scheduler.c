@@ -2,6 +2,7 @@
 #include "board_api.h"
 #include "kernel_port.h"
 #include "kernel.h"
+#include "kprintf.h"
 
 #include "config.h"
 #include "task.h"
@@ -12,7 +13,6 @@ __attribute__((noreturn)) void scheduler_start(void) {
     arch_set_exception_priorities();
     arch_systick_init(board_cpu_hz(), SYSTICK_HZ);
 
-    // Pick first task
     for (int i = 0; i < MAX_TASKS; i++) {
         if (tcbPool[i].state == TASK_READY) {
             current_task = &tcbPool[i];
@@ -20,7 +20,6 @@ __attribute__((noreturn)) void scheduler_start(void) {
         }
     }
 
-    // What to do if no ready tasks?
     if (current_task == 0) {
         kprintf("scheduler_start: no tasks ready\n");
         while(1);

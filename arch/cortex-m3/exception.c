@@ -1,9 +1,19 @@
+#include "arch_api.h"
 #include "kernel_port.h"
 #include "kprintf.h"
 
 #include <stdint.h>
 
 #include "handlers.h"
+#include "arch.h"
+
+// Set PendSV and Systick to lowest priority
+// This ensures a context switch only ever interrupts a running
+// task and not another interrupt, as well as ensuring a tick
+// never interrupts a time-sensitive interrupt
+void arch_set_exception_priorities(void) {
+    SCB_SHPR3 |= (0xFFu << 24) | (0xFFu << 16);
+}
 
 void hard_fault_report(const uint32_t *frame, uint32_t exc_return) {
     // TODO: Make custom/nice formatting
