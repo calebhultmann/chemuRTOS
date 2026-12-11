@@ -11,6 +11,7 @@
 void hard_fault_report(const uint32_t *frame, uint32_t exc_return);
 
 void hard_fault_handler(void);
+void svc_handler(void);
 void systick_handler(void);
 void default_handler(void);
 

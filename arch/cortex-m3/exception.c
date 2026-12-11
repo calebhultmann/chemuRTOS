@@ -30,6 +30,18 @@ __attribute__((naked)) void hard_fault_handler(void) {
     );
 }
 
+__attribute__((naked)) void svc_handler(void) {
+    __asm volatile(
+        "ldr r0, [sp]           \n" // acquire psp from main stack
+        "ldr r1, =_stack        \n" // load default stack pointer
+        "msr msp, r1            \n" // reset msp
+        "ldm r0!, {r4-r11}      \n" // pop r4-r11
+        "msr psp, r0            \n" // load psp
+        "ldr lr, =0xFFFFFFFD    \n" // set EXC_RETURN = psp
+        "bx lr                  \n"
+    );
+}
+
 void systick_handler(void) {
     kernel_tick();
 }

@@ -19,7 +19,7 @@ static const isr_t ivt[IVT_ARRAY_SIZE] =
     default_handler, // bus fault
     default_handler, // usage fault
     0, 0, 0, 0, // reserved
-    default_handler, // svcall
+    svc_handler,
     0, 0, //reserved
     default_handler, //pendsv
     systick_handler
