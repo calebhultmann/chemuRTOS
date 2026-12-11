@@ -52,6 +52,20 @@ __attribute__((naked)) void svc_handler(void) {
     );
 }
 
+void pendsv_handler(void) {
+    __asm volatile(
+        "mrs r0, psp                \n" // store psp in r0
+        "stmdb r0!, {r4-r11}        \n" // push r4-r11 to psp
+        "cpsid i                    \n" // disable interrupts
+        "bl  kernel_switch_context  \n" // r0 is old sp for arg, and new sp for return
+        "cpsie i                    \n" // enable interrupts
+        "ldm r0!, {r4-r11}          \n" // pop r4-r11
+        "msr psp, r0                \n" // load psp
+        "ldr lr, =0xFFFFFFFD        \n" // set EXC_RETURN = psp
+        "bx lr                      \n"
+    );
+}
+
 void systick_handler(void) {
     kernel_tick();
 }

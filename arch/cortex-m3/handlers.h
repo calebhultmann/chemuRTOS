@@ -10,11 +10,16 @@
 
 void hard_fault_report(const uint32_t *frame, uint32_t exc_return);
 
-void hard_fault_handler(void);
-void svc_handler(void);
-void systick_handler(void);
-void default_handler(void);
-
 void reset_handler(void);
+// void nmi_handler(void);
+void hard_fault_handler(void);
+// void mem_management_handler(void);
+// void bus_fault_handler(void);
+// void usage_fault_handler(void);
+void svc_handler(void);
+void pendsv_handler(void);
+void systick_handler(void);
+
+void default_handler(void);
 
 #endif
