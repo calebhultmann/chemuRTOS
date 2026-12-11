@@ -4,6 +4,7 @@ extern unsigned int _stack;
 // Forward declarations of exception handlers to suppress compiler warnings
 void reset_handler(void);
 void hard_fault_handler(void);
+void svc_handler(void);
 void default_handler(void);
 void systick_handler(void);
 
