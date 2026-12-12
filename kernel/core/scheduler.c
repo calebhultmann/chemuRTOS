@@ -56,7 +56,11 @@ void task_yield(void) {
 }
 
 void task_delay(uint32_t ms) {
-
+    uint32_t s = arch_irq_save();
+    current_task->wakeUpTick = ticks + ms;
+    current_task->state = TASK_BLOCKED;
+    arch_irq_restore(s);
+    task_yield();
 }
 
 void kernel_tick(void) {
