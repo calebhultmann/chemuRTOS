@@ -45,7 +45,7 @@ void arch_request_context_switch(void) {
     );
 }
 
-static inline uint32_t arch_irq_save(void) {
+uint32_t arch_irq_save(void) {
     uint32_t primask;
     __asm volatile (
         "mrs %0, primask    \n"
@@ -55,7 +55,7 @@ static inline uint32_t arch_irq_save(void) {
     return primask;
 }
 
-static inline void arch_irq_restore(uint32_t primask) {
+void arch_irq_restore(uint32_t primask) {
     __asm volatile (
         "msr primask, %0    \n"
         :: "r" (primask) : "memory"
