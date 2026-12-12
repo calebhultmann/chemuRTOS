@@ -21,9 +21,18 @@ typedef struct {
 #define SYSTICK_BASE 0xE000E010
 #define SysTick ((SysTick_Registers*)SYSTICK_BASE)
 
-// SHPR3 - Systen Handler Priority Register 3
+// SHPR3 - System Handler Priority Register 3
 //          [31:24] | [23:16] | [15:8] | [7:0]
 //          SysTick   PendSV   Reserved  Debug Monitor
 #define SCB_SHPR3 (*(volatile uint32_t *)0xE000ED20u)
 
+// ICSR - Interrupt Control State Register
+//          31 - NMIPENDSET
+//          28 - PENDSVSET
+//          27 - PENDSVCLR
+//          26 - PENDSTSET
+//          25 - PENDSTCLR
+#define SCB_ICSR  (*(volatile uint32_t *)0xE000ED04)
+#define ICSR_PENDSVSET 1u << 28
+ 
 #endif

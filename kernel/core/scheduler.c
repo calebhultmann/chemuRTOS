@@ -37,7 +37,7 @@ uint32_t *kernel_switch_context(uint32_t *saved_sp) {
     current_task->stackPointer = saved_sp;
     uint32_t idx = (uint32_t)(current_task - tcbPool);
     
-    for (int i = 1; i =< MAX_TASKS; i++) {
+    for (int i = 1; i <= MAX_TASKS; i++) {
         TCB_t *t = &tcbPool[(idx + i) % MAX_TASKS];
         
         if (t->state == TASK_READY) {
@@ -46,7 +46,11 @@ uint32_t *kernel_switch_context(uint32_t *saved_sp) {
         }
     }
 
-    return current_task->stackPointer
+    return current_task->stackPointer;
+}
+
+void task_yield(void) {
+    arch_request_context_switch();
 }
 
 void kernel_tick(void) {

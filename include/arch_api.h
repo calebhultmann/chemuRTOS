@@ -12,5 +12,6 @@ uint32_t *arch_task_stack_init(uint32_t *stack_top,
 
 __attribute__((noreturn)) void arch_start_first_task(uint32_t *sp);
 void arch_set_exception_priorities(void);
+void arch_request_context_switch(void);
 
 #endif

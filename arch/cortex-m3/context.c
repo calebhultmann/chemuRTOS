@@ -2,6 +2,8 @@
 
 #include <stdint.h>
 
+#include "arch.h"
+
 uint32_t *arch_task_stack_init(uint32_t *stack_top, void (*entry)(void *), void *arg, void (*exit_fn)(void)) {
     uint32_t *sp = stack_top;
     *--sp = 0x01000000;             // xPSR
@@ -25,11 +27,20 @@ uint32_t *arch_task_stack_init(uint32_t *stack_top, void (*entry)(void *), void 
 }
 
 __attribute__((noreturn)) void arch_start_first_task(uint32_t *sp) {
-    __asm volatile (
+    __asm volatile(
         "mov r0, %0 \n"
         "svc 0      \n"
         :: "r" (sp) : "r0", "memory"
     );
     
     while(1);
+}
+
+void arch_request_context_switch(void) {
+    SCB_ICSR = ICSR_PENDSVSET;
+    __asm volatile(
+        "dsb    \n"
+        "isb    \n"
+        ::: "memory"
+    );
 }
