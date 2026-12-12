@@ -9,6 +9,7 @@
 
 TCB_t *volatile current_task = 0;
 static unsigned int slice_ticks = 0;
+static uint32_t ticks = 0;
 
 __attribute__((noreturn)) void scheduler_start(void) {
     arch_set_exception_priorities();
@@ -55,8 +56,13 @@ void task_yield(void) {
 }
 
 void kernel_tick(void) {
+    ticks++;
     if (++slice_ticks >= TIME_SLICE_TICKS) {
         slice_ticks = 0;
         arch_request_context_switch();
     }
+}
+
+uint32_t kernel_get_ticks(void) {
+    return ticks;
 }

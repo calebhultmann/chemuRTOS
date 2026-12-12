@@ -8,5 +8,5 @@ typedef int32_t TaskID;
 __attribute__((noreturn)) void scheduler_start(void);
 TaskID create_task(void (*entry)(void *), void *arg, const char *name);
 void task_yield(void);
-
+uint32_t kernel_get_ticks(void);
 #endif
