@@ -8,6 +8,7 @@
 #include "task.h"
 
 TCB_t *volatile current_task = 0;
+static unsigned int slice_ticks = 0;
 
 __attribute__((noreturn)) void scheduler_start(void) {
     arch_set_exception_priorities();
@@ -54,7 +55,8 @@ void task_yield(void) {
 }
 
 void kernel_tick(void) {
-    // Pause current task
-    // resume next ready task
-    // pend pendsv
+    if (++slice_ticks >= TIME_SLICE_TICKS) {
+        slice_ticks = 0;
+        arch_request_context_switch();
+    }
 }

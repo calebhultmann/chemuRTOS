@@ -33,6 +33,6 @@ typedef struct {
 //          26 - PENDSTSET
 //          25 - PENDSTCLR
 #define SCB_ICSR  (*(volatile uint32_t *)0xE000ED04)
-#define ICSR_PENDSVSET 1u << 28
+#define ICSR_PENDSVSET (1u << 28)
  
 #endif

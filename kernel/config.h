@@ -8,4 +8,7 @@
 // Systick Tick Rate
 #define SYSTICK_HZ          1000
 
+// Number of ticks per time slice
+#define TIME_SLICE_TICKS    10
+
 #endif
