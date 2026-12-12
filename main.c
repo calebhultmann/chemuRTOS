@@ -5,9 +5,11 @@
 
 static void task_idle(void *arg) {
     (void) arg;
-    __asm volatile (
-        "wfi"
-    );
+    while (1) {
+        __asm volatile (
+            "wfi"
+        );
+    }
 }
 
 static void task_a(void *arg) {
