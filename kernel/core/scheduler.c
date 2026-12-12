@@ -9,7 +9,7 @@
 
 TCB_t *volatile current_task = 0;
 static unsigned int slice_ticks = 0;
-static uint32_t ticks = 0;
+static volatile uint32_t ticks = 0;
 
 __attribute__((noreturn)) void scheduler_start(void) {
     arch_set_exception_priorities();
@@ -55,8 +55,23 @@ void task_yield(void) {
     arch_request_context_switch();
 }
 
+void task_delay(uint32_t ms) {
+
+}
+
 void kernel_tick(void) {
     ticks++;
+
+    // Wake up scheduled blocked tasks
+    for (int i = 0; i < MAX_TASKS; i++) {
+        TCB_t *t = &tcbPool[i];
+        if (t->state == TASK_BLOCKED) {
+            if ((int32_t)(ticks - t->wakeUpTick) >= 0) {
+                t->state = TASK_READY;
+            }
+        }
+    }
+
     if (++slice_ticks >= TIME_SLICE_TICKS) {
         slice_ticks = 0;
         arch_request_context_switch();

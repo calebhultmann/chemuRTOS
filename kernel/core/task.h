@@ -15,6 +15,7 @@ typedef enum {
 typedef struct TCB {
     uint32_t* stackPointer;
     volatile TaskState state;
+    uint32_t wakeUpTick;
     const char* name;
 } TCB_t;
 
