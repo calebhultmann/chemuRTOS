@@ -52,7 +52,7 @@ __attribute__((naked)) void svc_handler(void) {
     );
 }
 
-void pendsv_handler(void) {
+__attribute__((naked)) void pendsv_handler(void) {
     __asm volatile(
         "mrs r0, psp                \n" // store psp in r0
         "stmdb r0!, {r4-r11}        \n" // push r4-r11 to psp

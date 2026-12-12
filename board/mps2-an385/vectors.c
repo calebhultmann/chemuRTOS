@@ -5,6 +5,7 @@ extern unsigned int _stack;
 void reset_handler(void);
 void hard_fault_handler(void);
 void svc_handler(void);
+void pendsv_handler(void);
 void default_handler(void);
 void systick_handler(void);
 
@@ -22,6 +23,6 @@ static const isr_t ivt[IVT_ARRAY_SIZE] =
     0, 0, 0, 0, // reserved
     svc_handler,
     0, 0, //reserved
-    default_handler, //pendsv
+    pendsv_handler, //pendsv
     systick_handler
 };
