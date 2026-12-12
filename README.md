@@ -1,7 +1,7 @@
 # 🕹️ chemuRTOS
 *A preemptive real-time OS kernel for ARM Cortex-M3 written from scratch in C and Thumb-2 assembly. Runs on QEMU (MPS2-AN385)*
 
-<img src="docs/chemuRTOS_demo.gif" width="25%" alt="chemuRTOS Demo with alternating tasks">
+<img src="docs/chemuRTOS_demo.gif" width="40%" alt="chemuRTOS Demo with alternating tasks">
 
 ## 💡 Features
  - Preemptive round-robin scheduling driven by SysTick
