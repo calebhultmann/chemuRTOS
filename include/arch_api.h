@@ -14,4 +14,7 @@ __attribute__((noreturn)) void arch_start_first_task(uint32_t *sp);
 void arch_set_exception_priorities(void);
 void arch_request_context_switch(void);
 
+uint32_t arch_irq_save(void);
+void arch_irq_restore(uint32_t);
+
 #endif

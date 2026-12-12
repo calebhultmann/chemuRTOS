@@ -44,3 +44,20 @@ void arch_request_context_switch(void) {
         ::: "memory"
     );
 }
+
+static inline uint32_t arch_irq_save(void) {
+    uint32_t primask;
+    __asm volatile (
+        "mrs %0, primask    \n"
+        "cpsid i            \n"
+        : "=r" (primask) :: "memory"
+    );
+    return primask;
+}
+
+static inline void arch_irq_restore(uint32_t primask) {
+    __asm volatile (
+        "msr primask, %0    \n"
+        :: "r" (primask) : "memory"
+    );
+}
